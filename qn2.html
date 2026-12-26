@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT039</title>
+</head>
+<body>
+    <h2>Text and Style Changer</h2>
+
+    <p id="myPara">Welcome to JavaScript Lab!</p>
+
+    <input type="text" id="newText"
+           placeholder="Enter new text">
+
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeColor()">Change Color</button>
+
+    <script>
+        function changeText() {
+            let text = document.getElementById("newText").value;
+            document.getElementById("myPara").innerText = text;
+        }
+
+        function changeColor() {
+            let para = document.getElementById("myPara");
+
+            if (para.style.color == "red") {
+                para.style.color = "black";
+            } else {
+                para.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

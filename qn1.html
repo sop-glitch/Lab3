@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT039</title>
+</head>
+<body>
+    <h2>Simple Calculator</h2>
+
+    Number 1:
+    <input type="text" id="n1" placeholder="Enter the 1st number">
+    <br><br>
+
+    Number 2:
+    <input type="text" id="n2" placeholder="Enter the 2nd number">
+    <br><br>
+
+    <button onclick="calc('+')">Add</button>
+    <button onclick="calc('-')">Subtract</button>
+    <button onclick="calc('*')">Multiply</button>
+    <button onclick="calc('/')">Divide</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calc(op) {
+            let a = document.getElementById("n1").value;
+            let b = document.getElementById("n2").value;
+            let r;
+
+            let pattern = /^[0-9]+$/;
+
+            if (pattern.test(a) && pattern.test(b)) {
+
+                if (op == '+') {
+                    r = Number(a) + Number(b);
+                }
+                else if (op == '-') {
+                    r = Number(a) - Number(b);
+                }
+                else if (op == '*') {
+                    r = Number(a) * Number(b);
+                }
+                else if (op == '/') {
+                    if (Number(b) == 0)
+                        r = "Cannot divide by zero";
+                    else
+                        r = Number(a) / Number(b);
+                }
+
+                document.getElementById("result").innerText = r;
+            }
+            else {
+                document.getElementById("result").innerText =
+                    "Please enter 2 numbers";
+            }
+        }
+    </script>
+</body>
+</html>
